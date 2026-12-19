@@ -266,6 +266,71 @@
     .entry-zone { color: #38bdf8; }
     .sl-price { color: #ef4444; }
     .tp-price { color: #10b981; }
+
+    /* SCALP (EXTERNAL S&R) STYLES */
+    .scalp-table-wrap {
+      overflow-x: auto;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 12px;
+    }
+    .scalp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      min-width: 360px;
+    }
+    .scalp-table th {
+      padding: 8px 4px;
+      color: #94a3b8;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .scalp-table td {
+      padding: 8px 4px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+    }
+    .scalp-table tr:last-child td { border-bottom: none; }
+    .scalp-table tr:hover { background: rgba(255,255,255,0.05); }
+    .scalp-badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .scalp-badge-sell { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .scalp-badge-buy { background: rgba(16, 185, 129, 0.2); color: #4ade80; }
+    .scalp-tp-box { line-height: 1.4; font-size: 0.7rem; }
+    .scalp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #f5b041;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 9999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -345,12 +410,13 @@
       <button class="btn-small btn-success" style="width: 100%; padding: 10px;" onclick="redeemMainPromoCode()">Faollashtirish ✅</button>
     </div>
 
-    <!-- TAB MENU (4 TA TAB) -->
+    <!-- TAB MENU (5 TA TAB) -->
     <div style="display: flex; gap: 4px; margin-bottom: 15px;">
-      <button class="compact-btn btn-main" style="margin:0; flex:1; padding:8px 2px; font-size:0.7rem;" onclick="switchTab(1)" id="tab1">🎯 Gann</button>
-      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.7rem;" onclick="switchTab(2)" id="tab2">⚡ News</button>
-      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.7rem;" onclick="switchTab(3)" id="tab3">🥇 Gold</button>
-      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.7rem;" onclick="switchTab(4)" id="tab4">🚀 Razgon</button>
+      <button class="compact-btn btn-main" style="margin:0; flex:1; padding:8px 2px; font-size:0.65rem;" onclick="switchTab(1)" id="tab1">🎯 Gann</button>
+      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.65rem;" onclick="switchTab(2)" id="tab2">⚡ News</button>
+      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.65rem;" onclick="switchTab(3)" id="tab3">🥇 Gold</button>
+      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.65rem;" onclick="switchTab(4)" id="tab4">🚀 Razgon</button>
+      <button class="compact-btn btn-secondary" style="margin:0; flex:1; padding:8px 2px; font-size:0.65rem;" onclick="switchTab(5)" id="tab5">⚡ Scalp</button>
     </div>
 
     <div id="blockedMessage" class="blocked-msg" style="display: none;">
@@ -529,6 +595,74 @@
         </div>
       </div>
 
+      <!-- 5-KALKULYATOR: SCALP (EXTERNAL S&R) -->
+      <div id="calcContent5" style="display: none;">
+        <div class="box" style="margin-bottom: 0;">
+          <div class="sub-title" style="color: #f5b041;">⚡ External S&R Zona Kalkulyatori</div>
+          <p style="font-size: 0.72rem; color: #94a3b8; text-align: center; margin-top: -4px; margin-bottom: 12px;">
+            Yorib o'tilgan (Break) High va Low asosida External Support / Resistance zonalar
+          </p>
+
+          <div class="input-group">
+            <label for="scalpHighInput">Break bo'lgan HIGH narx:</label>
+            <input type="number" id="scalpHighInput" step="any" value="3879.48">
+          </div>
+
+          <div class="input-group">
+            <label for="scalpLowInput">Break bo'lgan LOW narx:</label>
+            <input type="number" id="scalpLowInput" step="any" value="3869.31">
+          </div>
+
+          <div class="input-group">
+            <label for="breakDir">Qaysi tomon yorib o'tildi (Break)?</label>
+            <select id="breakDir" onchange="calcExternal()">
+              <option value="high_break">HIGH yorib o'tildi (Tepaga Break)</option>
+              <option value="low_break">LOW yorib o'tildi (Pastga Break)</option>
+            </select>
+          </div>
+
+          <button class="compact-btn btn-warning" style="width:100%; font-size:0.9rem; margin-bottom: 14px;" onclick="calcExternal()">Hisoblash ⚡</button>
+
+          <!-- SELL uchun zonalar -->
+          <div class="scalp-header-row">
+            <span id="sellTitle" style="color: #f87171;">SELL uchun External Resistance</span>
+            <span class="scalp-badge scalp-badge-sell">SELL ZONALAR</span>
+          </div>
+          <div class="scalp-table-wrap">
+            <table class="scalp-table">
+              <thead>
+                <tr>
+                  <th>Zona</th>
+                  <th>Kirish (Min — Max)</th>
+                  <th>Xavfsiz SL</th>
+                  <th>Target (TP 1 / TP 2)</th>
+                </tr>
+              </thead>
+              <tbody id="sellTable"></tbody>
+            </table>
+          </div>
+
+          <!-- BUY uchun zonalar -->
+          <div class="scalp-header-row">
+            <span id="buyTitle" style="color: #4ade80;">BUY uchun Retest Support</span>
+            <span class="scalp-badge scalp-badge-buy">BUY ZONALAR</span>
+          </div>
+          <div class="scalp-table-wrap" style="margin-bottom: 0;">
+            <table class="scalp-table">
+              <thead>
+                <tr>
+                  <th>Zona</th>
+                  <th>Kirish (Min — Max)</th>
+                  <th>Xavfsiz SL</th>
+                  <th>Target (TP 1 / TP 2)</th>
+                </tr>
+              </thead>
+              <tbody id="buyTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -664,6 +798,8 @@
     <div id="usersList">Yuklanmoqda...</div>
   </div>
 
+  <div class="toast" id="toast">Nusxalandi!</div>
+
   <!-- JAVASCRIPT QISMI -->
   <script>
     let currentUser = JSON.parse(localStorage.getItem('ot_fb_user')) || null;
@@ -679,16 +815,10 @@
     }
 
     function switchTab(tabNum) {
-      document.getElementById('calcContent1').style.display = 'none';
-      document.getElementById('calcContent2').style.display = 'none';
-      document.getElementById('calcContent3').style.display = 'none';
-      document.getElementById('calcContent4').style.display = 'none';
-
-      document.getElementById('tab1').className = 'compact-btn btn-secondary';
-      document.getElementById('tab2').className = 'compact-btn btn-secondary';
-      document.getElementById('tab3').className = 'compact-btn btn-secondary';
-      document.getElementById('tab4').className = 'compact-btn btn-secondary';
-
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`calcContent${i}`).style.display = 'none';
+        document.getElementById(`tab${i}`).className = 'compact-btn btn-secondary';
+      }
       document.getElementById(`calcContent${tabNum}`).style.display = 'block';
       document.getElementById(`tab${tabNum}`).className = 'compact-btn btn-main';
     }
@@ -706,6 +836,7 @@
     function closePromoModal() { document.getElementById('promoModalBox').style.display = 'none'; }
 
     window.onload = function() {
+      calcExternal();
       if (currentUser) {
         if (currentUser.role === 'admin') {
           loadAdminPanel();
@@ -1299,6 +1430,147 @@
 
       document.getElementById('zoneResults').innerHTML = htmlContent;
       document.getElementById('resultsArea').style.display = 'flex';
+    }
+
+    /* ---------------- SCALP: EXTERNAL S&R ZONA KALKULYATORI ---------------- */
+    function copyText(val) {
+      navigator.clipboard.writeText(val);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Nusxalandi: ${val}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    function getDecimals(num) {
+      if (num < 10) return 4;
+      if (num < 500) return 2;
+      return 2;
+    }
+
+    function getPipSteps(num) {
+      if (num < 10) return { p50: 0.0050, p100: 0.0100 };
+      if (num < 500) return { p50: 0.50, p100: 1.00 };
+      return { p50: 5.00, p100: 10.00 };
+    }
+
+    function calcExternal() {
+      const high = parseFloat(document.getElementById('scalpHighInput').value);
+      const low = parseFloat(document.getElementById('scalpLowInput').value);
+      const mode = document.getElementById('breakDir').value;
+
+      if (isNaN(high) || isNaN(low) || high <= low) {
+        alert("High narx Low narxdan katta bo'lishi kerak!");
+        return;
+      }
+
+      const decimals = getDecimals(high);
+      const pips = getPipSteps(high);
+      const range = high - low;
+      const eq = low + range * 0.5;
+      const zoneHalf = range * 0.06;
+      const slMargin = range * 0.12;
+
+      const sellBody = document.getElementById('sellTable');
+      const buyBody = document.getElementById('buyTable');
+      sellBody.innerHTML = '';
+      buyBody.innerHTML = '';
+
+      const factors = [0.272, 0.500, 0.786, 1.000];
+
+      if (mode === 'high_break') {
+        document.getElementById('sellTitle').textContent = 'SELL uchun External Resistance';
+        document.getElementById('buyTitle').textContent = 'BUY uchun Retest Support';
+
+        factors.forEach((k, idx) => {
+          const center = high + range * k;
+          const zMin = center - zoneHalf;
+          const zMax = center + zoneHalf;
+          const sl = zMax + slMargin;
+          const tp1 = zMin - pips.p50;
+          const tp2 = zMin - pips.p100;
+
+          sellBody.innerHTML += `
+            <tr onclick="copyText('${zMin.toFixed(decimals)} - ${zMax.toFixed(decimals)}')">
+              <td><strong>Sell Zona ${idx + 1}</strong></td>
+              <td style="color: #f87171; font-weight: 700;">${zMin.toFixed(decimals)} — ${zMax.toFixed(decimals)}</td>
+              <td style="color: #94a3b8;">SL: ${sl.toFixed(decimals)}</td>
+              <td class="scalp-tp-box" style="color: #f5b041;">
+                <div>TP 1 (50 pips): <strong>${tp1.toFixed(decimals)}</strong></div>
+                <div>TP 2 (100 pips): <strong>${tp2.toFixed(decimals)}</strong></div>
+              </td>
+            </tr>
+          `;
+        });
+
+        const buyCenters = [high, high - range * 0.25, eq];
+
+        buyCenters.forEach((center, idx) => {
+          const zMin = center - zoneHalf;
+          const zMax = center + zoneHalf;
+          const sl = zMin - slMargin;
+          const tp1 = zMax + pips.p50;
+          const tp2 = zMax + pips.p100;
+
+          buyBody.innerHTML += `
+            <tr onclick="copyText('${zMin.toFixed(decimals)} - ${zMax.toFixed(decimals)}')">
+              <td><strong>Buy Zona ${idx + 1}</strong></td>
+              <td style="color: #4ade80; font-weight: 700;">${zMin.toFixed(decimals)} — ${zMax.toFixed(decimals)}</td>
+              <td style="color: #94a3b8;">SL: ${sl.toFixed(decimals)}</td>
+              <td class="scalp-tp-box" style="color: #f5b041;">
+                <div>TP 1 (50 pips): <strong>${tp1.toFixed(decimals)}</strong></div>
+                <div>TP 2 (100 pips): <strong>${tp2.toFixed(decimals)}</strong></div>
+              </td>
+            </tr>
+          `;
+        });
+
+      } else {
+        document.getElementById('buyTitle').textContent = 'BUY uchun External Support';
+        document.getElementById('sellTitle').textContent = 'SELL uchun Retest Resistance';
+
+        factors.forEach((k, idx) => {
+          const center = low - range * k;
+          const zMin = center - zoneHalf;
+          const zMax = center + zoneHalf;
+          const sl = zMin - slMargin;
+          const tp1 = zMax + pips.p50;
+          const tp2 = zMax + pips.p100;
+
+          buyBody.innerHTML += `
+            <tr onclick="copyText('${zMin.toFixed(decimals)} - ${zMax.toFixed(decimals)}')">
+              <td><strong>Buy Zona ${idx + 1}</strong></td>
+              <td style="color: #4ade80; font-weight: 700;">${zMin.toFixed(decimals)} — ${zMax.toFixed(decimals)}</td>
+              <td style="color: #94a3b8;">SL: ${sl.toFixed(decimals)}</td>
+              <td class="scalp-tp-box" style="color: #f5b041;">
+                <div>TP 1 (50 pips): <strong>${tp1.toFixed(decimals)}</strong></div>
+                <div>TP 2 (100 pips): <strong>${tp2.toFixed(decimals)}</strong></div>
+              </td>
+            </tr>
+          `;
+        });
+
+        const sellCenters = [low, low + range * 0.25, eq];
+
+        sellCenters.forEach((center, idx) => {
+          const zMin = center - zoneHalf;
+          const zMax = center + zoneHalf;
+          const sl = zMax + slMargin;
+          const tp1 = zMin - pips.p50;
+          const tp2 = zMin - pips.p100;
+
+          sellBody.innerHTML += `
+            <tr onclick="copyText('${zMin.toFixed(decimals)} - ${zMax.toFixed(decimals)}')">
+              <td><strong>Sell Zona ${idx + 1}</strong></td>
+              <td style="color: #f87171; font-weight: 700;">${zMin.toFixed(decimals)} — ${zMax.toFixed(decimals)}</td>
+              <td style="color: #94a3b8;">SL: ${sl.toFixed(decimals)}</td>
+              <td class="scalp-tp-box" style="color: #f5b041;">
+                <div>TP 1 (50 pips): <strong>${tp1.toFixed(decimals)}</strong></div>
+                <div>TP 2 (100 pips): <strong>${tp2.toFixed(decimals)}</strong></div>
+              </td>
+            </tr>
+          `;
+        });
+      }
     }
 
     function loadAdminPanel() {
