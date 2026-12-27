@@ -185,6 +185,72 @@
     .wheel-container { position: relative; width: 170px; height: 170px; margin: 15px auto; border-radius: 50%; border: 4px solid rgba(245, 158, 11, 0.8); overflow: hidden; transition: transform 4s cubic-bezier(0.15, 0.99, 0.18, 1); background: conic-gradient(#0284c7 0 60deg, #22c55e 60deg 120deg, #ef4444 120deg 180deg, #f59e0b 180deg 240deg, #8b5cf6 240deg 300deg, #ec4899 300deg 360deg); box-shadow: 0 0 25px rgba(245, 158, 11, 0.5); }
     .wheel-pointer { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 16px solid #fff; z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
 
+    /* YUTUQLI BARABAN */
+    .prize-wheel-container {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 15px auto;
+      border-radius: 50%;
+      border: 4px solid rgba(250, 204, 21, 0.85);
+      overflow: hidden;
+      transition: transform 4s cubic-bezier(0.15, 0.99, 0.18, 1);
+      background: conic-gradient(
+        #facc15 0 120deg,
+        #0284c7 120deg 180deg,
+        #16a34a 180deg 240deg,
+        #d97706 240deg 300deg,
+        #e11d48 300deg 360deg
+      );
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+    }
+    .prize-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+    }
+    .prize-chip {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .price-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .price-card-btn {
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      margin-top: 0;
+      border-radius: 12px;
+    }
+    .count-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .count-pick-btn {
+      padding: 8px 0;
+      margin-top: 0;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+    }
+    .count-pick-btn.active {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.85), rgba(34, 197, 94, 0.65));
+      border-color: #4ade80;
+    }
+
     .dir-toggle-container { display: flex; gap: 8px; margin-bottom: 12px; }
     .dir-toggle-btn { flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 800; border-radius: 12px; margin: 0; text-align: center; }
     .dir-toggle-btn.sell { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
@@ -390,6 +456,8 @@
       <button class="compact-btn btn-warning" onclick="showCard('walletSectionCard')">💼 Hamyon</button>
       <button class="compact-btn" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.7), rgba(14, 165, 233, 0.5));" onclick="showCard('wheelSectionCard')">🎰 Baraban</button>
     </div>
+
+    <button class="compact-btn" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.75), rgba(234, 88, 12, 0.55)); width: 100%; margin-bottom: 10px; padding: 11px;" onclick="openPrizeWheel()">🏆 Yutuqli Baraban</button>
     
     <div class="compact-grid" style="margin-bottom: 12px;">
       <button class="compact-btn btn-success" onclick="showCard('shopSectionCard')">⭐ Stars Olish</button>
@@ -692,6 +760,70 @@
     <button class="btn-secondary compact-btn" onclick="showCard('calcCard')">⬅️ Orqaga qaytish</button>
   </div>
 
+  <!-- YUTUQLI BARABAN EKRANI -->
+  <div class="card" id="prizeWheelSectionCard">
+    <h2>🏆 Yutuqli Baraban</h2>
+    <div style="font-size: 0.85rem; color: #facc15; text-align: center; margin-bottom: 6px;" id="prizeWheelSpinsText">Qolgan imkoniyat: 3 / 3 marta</div>
+    <div style="font-size: 0.75rem; color: #cbd5e1; text-align: center; margin-bottom: 10px;" id="prizeWheelCountText">Jami aylanish: 0 (Darslik VIP kanal)</div>
+
+    <div class="prize-legend">
+      <span class="prize-chip" style="border-color: rgba(250,204,21,0.5); color:#fde047;">⭐ Yulduzlar (6/10, 500+)</span>
+      <span class="prize-chip">📈 Indikator</span>
+      <span class="prize-chip">⚡ News Sistema</span>
+      <span class="prize-chip">🤖 Robot</span>
+      <span class="prize-chip">🧮 Kalkulyator VIP</span>
+      <span class="prize-chip" style="border-color: rgba(244,63,94,0.5); color:#fda4af;">🎓 Darslik VIP kanal</span>
+    </div>
+
+    <div style="position: relative;">
+      <div class="wheel-pointer"></div>
+      <div class="prize-wheel-container" id="prizeWheel"></div>
+    </div>
+
+    <div id="prizeWheelLockMsg" class="blocked-msg" style="display: none; margin-bottom: 10px;">
+      🔒 Limit tugadi! Yutuqli barabanni boshqa aylantirib bo'lmaydi.
+    </div>
+
+    <button class="btn-sniper compact-btn" id="prizeSpinBtn" onclick="spinPrizeWheel()">Yutuqli Barabanni Aylantirish 🏆</button>
+
+    <div class="box" style="margin-top: 12px;">
+      <div style="font-size: 0.82rem; font-weight: bold; color: #38bdf8; margin-bottom: 8px; text-align: center;">💳 Aylantirish Paketlari (So'm)</div>
+      <div class="price-grid-3">
+        <button class="btn-main price-card-btn" onclick="selectPrizeCount(1)">1 ta<br><b>10 000 so'm</b></button>
+        <button class="btn-success price-card-btn" onclick="selectPrizeCount(5)">5 ta<br><b>50 000 so'm</b></button>
+        <button class="btn-warning price-card-btn" onclick="selectPrizeCount(10)">10 ta<br><b>100 000 so'm</b></button>
+      </div>
+
+      <button class="btn-success compact-btn" style="width:100%; margin-top: 6px;" onclick="toggleBoughtSubBox()">✅ Obuna sotib oldim</button>
+
+      <div id="boughtSubBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.15);">
+        <div style="font-size:0.78rem; color:#fde047; margin-bottom:6px; text-align:center;">
+          Necha martalik aylanish uchun to'lov qildingiz? (1 — 10):
+        </div>
+        <div class="count-picker-grid" id="prizeCountPicker">
+          <button type="button" class="count-pick-btn active" onclick="selectPrizeCount(1)">1</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(2)">2</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(3)">3</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(4)">4</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(5)">5</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(6)">6</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(7)">7</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(8)">8</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(9)">9</button>
+          <button type="button" class="count-pick-btn" onclick="selectPrizeCount(10)">10</button>
+        </div>
+        <button class="btn-main compact-btn" style="width:100%;" onclick="submitPrizeSpinRequest()">📨 Admin panelga ariza yuborish (<span id="selectedPrizeCountLabel">1</span> marta)</button>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom: 6px;">
+      <div style="font-size: 0.82rem; font-weight: bold; color: #4ade80; margin-bottom: 6px;">🎁 Yutuqlaringiz</div>
+      <div id="prizeWinsList" style="font-size: 0.78rem; color: #cbd5e1;">Hozircha yutuq yo'q.</div>
+    </div>
+
+    <button class="btn-secondary compact-btn" onclick="showCard('calcCard')">⬅️ Orqaga qaytish</button>
+  </div>
+
   <!-- STARS SOTIB OLISH EKRANI -->
   <div class="card" id="shopSectionCard">
     <h2>⭐ Stars Sotib Olish</h2>
@@ -791,6 +923,9 @@
     <h3>🎟️ Faol Promokodlar</h3>
     <div id="promoListContainer" style="margin-bottom: 15px;">Yuklanmoqda...</div>
 
+    <h3>🏆 Yutuqli Baraban Arizalari <span id="prizeReqBadge" class="badge-count" style="display:none;">0</span></h3>
+    <div id="prizeRequestsList" style="margin-bottom: 15px;">Yuklanmoqda...</div>
+
     <h3>📩 Premium Arizalar <span id="reqBadge" class="badge-count" style="display:none;">0</span></h3>
     <div id="requestsList" style="margin-bottom: 15px;">Yuklanmoqda...</div>
 
@@ -802,12 +937,26 @@
 
   <!-- JAVASCRIPT QISMI -->
   <script>
+    const PRIZE_WHEEL_FREE_SPINS = 3;
+    const PRIZE_WHEEL_MAX_LIMIT = 10;
+
     let currentUser = JSON.parse(localStorage.getItem('ot_fb_user')) || null;
     let timerInterval = null;
     let currentWheelRotation = 0;
+    let currentPrizeWheelRotation = 0;
+    let isPrizeSpinning = false;
+    let selectedPrizeCount = 1;
     let previousRequestsCount = 0;
     let globalWheelCooldownHours = 12;
     let selectedGoldDirection = 'SELL';
+
+    const PRIZE_WHEEL_ITEMS = [
+      { name: "📈 Indikator", angle: 150 },
+      { name: "⚡ News Sistema", angle: 210 },
+      { name: "🤖 Robot", angle: 270 },
+      { name: "🧮 Kalkulyator VIP obuna", angle: 330 },
+      { name: "🎓 Darslik VIP kanal", angle: 30 }
+    ];
 
     function showCard(cardId) {
       document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
@@ -834,6 +983,195 @@
 
     function openPromoModal() { document.getElementById('promoModalBox').style.display = 'block'; }
     function closePromoModal() { document.getElementById('promoModalBox').style.display = 'none'; }
+
+    function openPrizeWheel() {
+      updatePrizeWheelUI();
+      showCard('prizeWheelSectionCard');
+    }
+
+    function toggleBoughtSubBox() {
+      const box = document.getElementById('boughtSubBox');
+      if (!box) return;
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function selectPrizeCount(num) {
+      selectedPrizeCount = Math.max(1, Math.min(10, Number(num) || 1));
+      const label = document.getElementById('selectedPrizeCountLabel');
+      if (label) label.innerText = String(selectedPrizeCount);
+
+      const btns = document.querySelectorAll('#prizeCountPicker .count-pick-btn');
+      btns.forEach((btn, idx) => {
+        if (idx + 1 === selectedPrizeCount) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      const box = document.getElementById('boughtSubBox');
+      if (box) box.style.display = 'block';
+    }
+
+    function getPrizeWheelAllowedTotal(userObj) {
+      if (!userObj) return PRIZE_WHEEL_FREE_SPINS;
+      const now = Date.now();
+      let subUntil = Number(userObj.subUntil || 0);
+      if (subUntil > 0 && subUntil < 10000000000) subUntil = subUntil * 1000;
+      const hasActiveSub = subUntil > now;
+
+      const freeSpins = (userObj.prizeWheelFreeSpins !== undefined && userObj.prizeWheelFreeSpins !== null)
+        ? Number(userObj.prizeWheelFreeSpins)
+        : PRIZE_WHEEL_FREE_SPINS;
+      const extraSpins = Number(userObj.prizeWheelExtraSpins || 0);
+
+      if (hasActiveSub || Boolean(userObj.prizeWheelPremiumGranted)) {
+        return PRIZE_WHEEL_MAX_LIMIT;
+      }
+      return Math.min(PRIZE_WHEEL_MAX_LIMIT, Math.max(0, freeSpins + extraSpins));
+    }
+
+    function updatePrizeWheelUI() {
+      if (!currentUser) return;
+      const used = Number(currentUser.prizeWheelSpinsUsed || 0);
+      const total = Number(currentUser.prizeWheelTotalSpins || 0);
+      const allowedTotal = getPrizeWheelAllowedTotal(currentUser);
+      const remaining = Math.max(0, allowedTotal - used);
+
+      const spinsText = document.getElementById('prizeWheelSpinsText');
+      const countText = document.getElementById('prizeWheelCountText');
+      const lockMsg = document.getElementById('prizeWheelLockMsg');
+      const spinBtn = document.getElementById('prizeSpinBtn');
+      const winsList = document.getElementById('prizeWinsList');
+
+      if (spinsText) spinsText.innerText = `Qolgan imkoniyat: ${remaining} / ${allowedTotal} marta (Max: ${PRIZE_WHEEL_MAX_LIMIT})`;
+      if (countText) countText.innerText = `Jami aylanish: ${total} (Darslik VIP kanal)`;
+
+      if (remaining <= 0) {
+        if (lockMsg) lockMsg.style.display = 'block';
+        if (spinBtn) spinBtn.disabled = true;
+      } else {
+        if (lockMsg) lockMsg.style.display = 'none';
+        if (spinBtn) spinBtn.disabled = isPrizeSpinning;
+      }
+
+      if (winsList) {
+        const wins = currentUser.prizeWheelWins ? Object.values(currentUser.prizeWheelWins) : [];
+        if (wins.length === 0) {
+          winsList.innerHTML = "Hozircha yutuq yo'q.";
+        } else {
+          winsList.innerHTML = wins
+            .slice(-8)
+            .reverse()
+            .map(w => `<div style="margin-bottom:4px;">• <b style="color:#fde047;">${w.prize}</b> <span style="color:#94a3b8; font-size:0.7rem;">(${w.date || ''})</span></div>`)
+            .join('');
+        }
+      }
+    }
+
+    async function submitPrizeSpinRequest() {
+      if (!currentUser || !currentUser.username) {
+        alert("Avval tizimga kiring!");
+        return;
+      }
+      const spins = selectedPrizeCount;
+      const priceSom = spins * 10000;
+      const now = Date.now();
+      const subUntil = Number(currentUser.subUntil || 0);
+      const subDaysLeft = subUntil > now ? Math.ceil((subUntil - now) / (1000 * 60 * 60 * 24)) : 0;
+
+      try {
+        const reqId = Date.now();
+        await window.set(window.child(window.dbRef, `prizeWheelRequests/${reqId}`), {
+          username: currentUser.username,
+          name: currentUser.name || currentUser.username,
+          spins: spins,
+          priceSom: priceSom,
+          subDaysLeft: subDaysLeft,
+          date: new Date().toLocaleString()
+        });
+        alert(`Arizangiz admin panelga yuborildi! (${spins} marta aylanish, ${priceSom.toLocaleString()} so'm)`);
+        document.getElementById('boughtSubBox').style.display = 'none';
+      } catch (e) {
+        alert("Xato: " + e.message);
+      }
+    }
+
+    async function spinPrizeWheel() {
+      if (isPrizeSpinning || !currentUser) return;
+
+      const used = Number(currentUser.prizeWheelSpinsUsed || 0);
+      const allowedTotal = getPrizeWheelAllowedTotal(currentUser);
+
+      if (used >= allowedTotal || used >= PRIZE_WHEEL_MAX_LIMIT) {
+        updatePrizeWheelUI();
+        alert("Siz maksimal 10 martalik aylanish limitini tugatgansiz! Boshqa aylantira olmaysiz.");
+        return;
+      }
+
+      isPrizeSpinning = true;
+      const spinBtn = document.getElementById('prizeSpinBtn');
+      if (spinBtn) spinBtn.disabled = true;
+
+      const nextTotal = Number(currentUser.prizeWheelTotalSpins || 0) + 1;
+      const nextUsed = used + 1;
+      const cyclePos = ((nextTotal - 1) % 10) + 1;
+
+      let wonPrizeText = "";
+      let starsReward = 0;
+      let targetAngle = 60;
+
+      if (nextTotal % 10 === 0) {
+        wonPrizeText = "🎓 Darslik VIP kanal";
+        targetAngle = PRIZE_WHEEL_ITEMS[4].angle;
+      } else if (cyclePos <= 6) {
+        starsReward = (Math.floor(Math.random() * 41) + 10) * 50;
+        wonPrizeText = `⭐ ${starsReward} Stars (balansga o'tkazildi)`;
+        targetAngle = 60;
+      } else {
+        const idx = (cyclePos - 7) % 4;
+        wonPrizeText = PRIZE_WHEEL_ITEMS[idx].name;
+        targetAngle = PRIZE_WHEEL_ITEMS[idx].angle;
+      }
+
+      const alignedAngle = (360 - targetAngle) % 360;
+      const currentMod = currentPrizeWheelRotation % 360;
+      const delta = (alignedAngle - currentMod + 360) % 360;
+      currentPrizeWheelRotation += 1440 + delta;
+
+      const wheelEl = document.getElementById('prizeWheel');
+      if (wheelEl) wheelEl.style.transform = `rotate(${currentPrizeWheelRotation}deg)`;
+
+      setTimeout(async () => {
+        try {
+          const winId = String(Date.now());
+          const existingWins = currentUser.prizeWheelWins || {};
+          existingWins[winId] = {
+            prize: wonPrizeText,
+            spinNumber: nextTotal,
+            date: new Date().toLocaleString()
+          };
+
+          const currentStars = Number(currentUser.stars || 0);
+          const updatePayload = {
+            prizeWheelSpinsUsed: nextUsed,
+            prizeWheelTotalSpins: nextTotal,
+            prizeWheelWins: existingWins
+          };
+          if (starsReward > 0) {
+            updatePayload.stars = currentStars + starsReward;
+          }
+
+          await window.update(window.child(window.dbRef, `users/${currentUser.username}`), updatePayload);
+
+          await fetchFreshUserData();
+          updatePrizeWheelUI();
+          alert(`Tabriklaymiz! Siz yutdingiz: ${wonPrizeText} 🎉`);
+        } catch (e) {
+          alert("Saqlashda xatolik: " + e.message);
+        } finally {
+          isPrizeSpinning = false;
+          updatePrizeWheelUI();
+        }
+      }, 4000);
+    }
 
     window.onload = function() {
       calcExternal();
@@ -872,12 +1210,18 @@
           lastSpinBatchTime: 0,
           spinsUsed: 0,
           totalSpins: 0,
+          prizeWheelFreeSpins: PRIZE_WHEEL_FREE_SPINS,
+          prizeWheelSpinsUsed: 0,
+          prizeWheelTotalSpins: 0,
+          prizeWheelExtraSpins: 0,
+          prizeWheelPremiumGranted: false,
+          prizeWheelWins: {},
           customCooldownHours: null,
           redeemedPromos: {}
         };
 
         await window.set(window.child(window.dbRef, `users/${username}`), userData);
-        alert("Muvaffaqiyatli ro'yxatdan o'tdingiz!");
+        alert("Muvaffaqiyatli ro'yxatdan o'tdingiz! Yutuqli barabanga 3 ta tekin aylanish berildi.");
         showCard('loginCard');
       } catch (e) {
         alert("Xatolik yuz berdi: " + e.message);
@@ -941,6 +1285,7 @@
           currentUser = snapshot.val();
           localStorage.setItem('ot_fb_user', JSON.stringify(currentUser));
           document.getElementById('walletStars').innerText = `⭐ ${currentUser.stars || 0} Stars`;
+          updatePrizeWheelUI();
         }
       } catch (e) { console.log("DB update error:", e); }
     }
@@ -1432,7 +1777,6 @@
       document.getElementById('resultsArea').style.display = 'flex';
     }
 
-    /* ---------------- SCALP: EXTERNAL S&R ZONA KALKULYATORI ---------------- */
     function copyText(val) {
       navigator.clipboard.writeText(val);
       const toast = document.getElementById('toast');
@@ -1590,7 +1934,7 @@
         } else {
           document.getElementById('adminWheelCooldownInput').value = 12;
         }
-      } catch(e) {}
+      } catch(e){}
     }
 
     async function updateGlobalWheelCooldown() {
@@ -1609,8 +1953,96 @@
 
     async function renderAdminData() {
       renderAdminPromos();
+      renderPrizeWheelRequestsList();
       renderRequestsList();
       renderUsersList();
+    }
+
+    async function renderPrizeWheelRequestsList() {
+      try {
+        const snapshot = await window.get(window.child(window.dbRef, `prizeWheelRequests`));
+        const container = document.getElementById('prizeRequestsList');
+        const badge = document.getElementById('prizeReqBadge');
+        container.innerHTML = "";
+
+        if (!snapshot.exists()) {
+          container.innerHTML = "<p style='text-align:center; color:#cbd5e1; font-size:0.8rem;'>Yutuqli baraban arizalari yo'q</p>";
+          badge.style.display = 'none';
+          return;
+        }
+
+        const reqs = snapshot.val();
+        const keys = Object.keys(reqs);
+        badge.innerText = keys.length;
+        badge.style.display = 'inline-block';
+
+        keys.forEach(reqId => {
+          const req = reqs[reqId];
+          const daysInfo = req.subDaysLeft > 0 ? `${req.subDaysLeft} kunlik ekan` : `obuna tekshirilsin`;
+          const item = document.createElement('div');
+          item.className = 'user-item';
+          item.innerHTML = `
+            <div class="user-item-header">
+              <span>👤 @${req.username}</span>
+              <span style="color:#fde047;">${req.spins} marta</span>
+            </div>
+            <div style="font-size:0.78rem; color:#f1f5f9; margin-bottom:4px;">
+              Arizaga to'lov qildi — barabanga <b>${daysInfo}</b> (${Number(req.priceSom || 0).toLocaleString()} so'm)
+            </div>
+            <div style="font-size:0.72rem; color:#94a3b8;">Sana: ${req.date || ''}</div>
+            <div class="user-actions">
+              <button class="btn-small btn-success" onclick="approvePrizeWheelRequest('${reqId}', '${req.username}', ${req.spins || 1})">Premium berish ✅</button>
+              <button class="btn-small btn-danger" onclick="rejectPrizeWheelRequest('${reqId}')">Bekor qilish ❌</button>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      } catch (e) {
+        document.getElementById('prizeRequestsList').innerHTML = "<p style='text-align:center; color:#f87171; font-size:0.8rem;'>Xatolik</p>";
+      }
+    }
+
+    async function approvePrizeWheelRequest(reqId, username, defaultSpins) {
+      const inputStr = prompt(`@${username} uchun necha marta aylanishga ruxsat berilsin? (Max: ${PRIZE_WHEEL_MAX_LIMIT})`, String(Math.min(PRIZE_WHEEL_MAX_LIMIT, defaultSpins || 1)));
+      if (inputStr === null) return;
+      const spinsToGrant = parseInt(inputStr, 10);
+      if (isNaN(spinsToGrant) || spinsToGrant <= 0) {
+        alert("Iltimos, 0 dan katta son kiriting!");
+        return;
+      }
+
+      try {
+        const snap = await window.get(window.child(window.dbRef, `users/${username}`));
+        if (!snap.exists()) return alert("Foydalanuvchi topilmadi!");
+        const u = snap.val();
+        const currentUsed = Number(u.prizeWheelSpinsUsed || 0);
+        const currentExtra = Number(u.prizeWheelExtraSpins || 0);
+        const newExtra = Math.min(PRIZE_WHEEL_MAX_LIMIT - PRIZE_WHEEL_FREE_SPINS, currentExtra + spinsToGrant);
+
+        await window.update(window.child(window.dbRef, `users/${username}`), {
+          prizeWheelExtraSpins: newExtra,
+          prizeWheelPremiumGranted: true
+        });
+        await window.remove(window.child(window.dbRef, `prizeWheelRequests/${reqId}`));
+
+        const remainingAfter = Math.max(0, PRIZE_WHEEL_MAX_LIMIT - currentUsed);
+        alert(`@${username} uchun premium ruxsati berildi! (Max 10 marta, qolgani: ${remainingAfter})`);
+        renderPrizeWheelRequestsList();
+        renderUsersList();
+      } catch (e) {
+        alert("Xato: " + e.message);
+      }
+    }
+
+    async function rejectPrizeWheelRequest(reqId) {
+      if (!confirm("Bu arizani bekor qilasizmi?")) return;
+      try {
+        await window.remove(window.child(window.dbRef, `prizeWheelRequests/${reqId}`));
+        alert("Ariza bekor qilindi!");
+        renderPrizeWheelRequestsList();
+      } catch (e) {
+        alert("Xato: " + e.message);
+      }
     }
 
     async function createNewPromoCode() {
@@ -1745,7 +2177,10 @@
         const snap = await window.get(window.child(window.dbRef, `users/${username}`));
         const currentSub = snap.exists() ? Number(snap.val().subUntil || 0) : 0;
         const newSub = (currentSub > now ? currentSub : now) + addMs;
-        await window.update(window.child(window.dbRef, `users/${username}`), { subUntil: newSub });
+        await window.update(window.child(window.dbRef, `users/${username}`), {
+          subUntil: newSub,
+          prizeWheelPremiumGranted: true
+        });
         await window.remove(window.child(window.dbRef, `requests/${reqId}`));
         alert("Premium tasdiqlandi!");
         renderRequestsList();
@@ -1811,6 +2246,10 @@
             wheelStatusStr = `🔒 ${remainH} soat qoldi`;
           }
 
+          const prizeUsed = Number(u.prizeWheelSpinsUsed || 0);
+          const prizeAllowed = getPrizeWheelAllowedTotal(u);
+          const prizeTotal = Number(u.prizeWheelTotalSpins || 0);
+
           const item = document.createElement('div');
           item.className = 'user-item';
           item.innerHTML = `
@@ -1819,11 +2258,13 @@
               <span style="color: ${hasSub ? '#4ade80' : '#f87171'};">${subText}</span>
             </div>
             <div style="font-size: 0.75rem; color: #cbd5e1; margin-bottom: 6px;">
-              Balans: ⭐ ${u.stars || 0} Stars | Baraban: <b>${wheelStatusStr}</b> <span style="color:#38bdf8;">(Interval: ${userCooldownHours}h)</span>
+              Balans: ⭐ ${u.stars || 0} Stars | Baraban: <b>${wheelStatusStr}</b> <span style="color:#38bdf8;">(Interval: ${userCooldownHours}h)</span><br>
+              Yutuqli baraban: <b>${prizeUsed}/${prizeAllowed}</b> (Jami: ${prizeTotal})
             </div>
             <div class="user-actions">
               <button class="btn-small btn-warning" onclick="setUserWheelInterval('${username}')">⏱️ Baraban Soati</button>
               <button class="btn-small btn-main" onclick="setUserWheelDelay('${username}')">⏳ Kutish Soati</button>
+              <button class="btn-small btn-success" onclick="resetPrizeWheelSpins('${username}')">🏆 Yutuqli Spin Reset</button>
               <button class="btn-small btn-success" onclick="grantSubDaysCustom('${username}')">+Kun Premium</button>
               <button class="btn-small btn-warning" onclick="grantSubHours('${username}')">+Soat Premium</button>
               <button class="btn-small btn-main" onclick="grantStars('${username}')">+Stars ⭐</button>
@@ -1836,6 +2277,19 @@
       } catch (e) {
         document.getElementById('usersList').innerHTML = "<p style='text-align:center; color:#f87171; font-size:0.8rem;'>Xatolik berdi</p>";
       }
+    }
+
+    async function resetPrizeWheelSpins(username) {
+      if (!confirm(`@${username} uchun yutuqli baraban limitini tiklaysizmi?`)) return;
+      try {
+        await window.update(window.child(window.dbRef, `users/${username}`), {
+          prizeWheelSpinsUsed: 0,
+          prizeWheelExtraSpins: 0,
+          prizeWheelPremiumGranted: false
+        });
+        alert(`@${username} uchun yutuqli baraban qayta ochildi (3 ta tekin)!`);
+        renderUsersList();
+      } catch (e) { alert("Xato: " + e.message); }
     }
 
     async function setUserWheelInterval(username) {
@@ -1866,7 +2320,7 @@
         ? Number(userData.customCooldownHours) 
         : globalWheelCooldownHours;
 
-      const inputHours = prompt(`@${username} hozirdan boshlab necha SOATDAN KEYIN barabanylantira olsin?\n(0 kiritsangiz darhol ochiladi, masalan: 2, 3.5, 5.2)`,"0");
+      const inputHours = prompt(`@${username} hozirdan boshlab necha SOATDAN KEYIN baraban aylantira olsin?\n(0 kiritsangiz darhol ochiladi, masalan: 2, 3.5, 5.2)`, "0");
       if (inputHours === null) return;
 
       const hoursNeeded = parseFloat(inputHours);
@@ -1906,7 +2360,10 @@
         if (!snap.exists()) return;
         const currentSub = Number(snap.val().subUntil || 0);
         const newSub = (currentSub > now ? currentSub : now) + (hours * 60 * 60 * 1000);
-        await window.update(window.child(window.dbRef, `users/${username}`), { subUntil: newSub });
+        await window.update(window.child(window.dbRef, `users/${username}`), {
+          subUntil: newSub,
+          prizeWheelPremiumGranted: true
+        });
         alert(`@${username} foydalanuvchisiga ${hours} soatlik premium berildi!`);
         renderUsersList();
       } catch (e) { alert("Xato: " + e.message); }
@@ -1924,7 +2381,10 @@
         if (!snap.exists()) return;
         const currentSub = Number(snap.val().subUntil || 0);
         const newSub = (currentSub > now ? currentSub : now) + (days * 24 * 60 * 60 * 1000);
-        await window.update(window.child(window.dbRef, `users/${username}`), { subUntil: newSub });
+        await window.update(window.child(window.dbRef, `users/${username}`), {
+          subUntil: newSub,
+          prizeWheelPremiumGranted: true
+        });
         alert(`@${username} foydalanuvchisiga ${days} kunlik premium berildi!`);
         renderUsersList();
       } catch (e) { alert("Xato: " + e.message); }
